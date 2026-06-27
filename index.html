@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="The Wedding of Ilhan & Annisa — 1 Oktober 2027" />
+<title>Ilhan & Annisa Wedding — 1 Oktober 2027</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory: '#FBF8F1',
+          champagne: '#E5C99B',
+          gold: '#C9A961',
+          sage: '#A8B5A0',
+          dusty: '#7B8FA1',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'serif'],
+          sans: ['Inter', 'sans-serif'],
+          script: ['"Great Vibes"', 'cursive'],
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- AOS Animations -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+<!-- Lucide -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+  body { font-family: 'Inter', sans-serif; background: #FBF8F1; color: #3a3a3a; }
+  .font-script { font-family: 'Great Vibes', cursive; }
+  .font-serif-display { font-family: 'Playfair Display', serif; }
+
+  /* Hero background overlay */
+  .hero-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Decorative divider */
+  .ornament::before, .ornament::after {
+    content: '';
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background: #C9A961;
+    vertical-align: middle;
+    margin: 0 12px;
+  }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Gallery grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 8px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.4s ease;
+  }
+  .gallery-grid img:hover {
+    transform: scale(1.03);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #FBF8F1; }
+  ::-webkit-scrollbar-thumb { background: #C9A961; border-radius: 4px; }
+
+  /* Floating petals */
+  @keyframes float {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+  .petal {
+    position: fixed;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #E5C99B, #C9A961);
+    border-radius: 50% 0 50% 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: float linear infinite;
+  }
+
+  /* Loading screen */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: #FBF8F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+
+  /* Music toggle */
+  #music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(201, 169, 97, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9998;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    border: 2px solid white;
+    transition: transform 0.3s ease;
+  }
+  #music-toggle:hover { transform: scale(1.08); }
+  #music-toggle.spin svg { animation: spin 3s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="text-center">
+    <div class="font-script text-5xl text-gold mb-2">I & A</div>
+    <div class="text-sm text-gray-500 tracking-widest">LOADING...</div>
+  </div>
+</div>
+
+<!-- FLOATING PETALS -->
+<div id="petals-container"></div>
+
+<!-- MUSIC TOGGLE -->
+<button id="music-toggle" onclick="toggleMusic()" aria-label="Toggle music">
+  <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</button>
+<audio id="bg-music" loop preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =========================== HERO =========================== -->
+<section class="hero-bg min-h-screen flex flex-col items-center justify-center text-white text-center px-4 relative overflow-hidden">
+  <div data-aos="fade-down" data-aos-duration="1500">
+    <div class="font-script text-6xl md:text-7xl mb-4 text-champagne">The Wedding of</div>
+    <h1 class="font-serif-display text-5xl md:text-7xl font-semibold tracking-wide mb-6">
+      <span id="hero-groom">Ilhan</span> <span class="text-champagne">&</span> <span id="hero-bride">Annisa</span>
+    </h1>
+    <div class="ornament text-champagne text-sm tracking-[0.4em] mb-6">SAVE THE DATE</div>
+    <div class="font-serif-display text-xl md:text-2xl tracking-widest mb-12" id="hero-date">JUMAT, 1 OKTOBER 2027</div>
+
+    <div class="text-xs md:text-sm text-gray-200 mb-8 max-w-md mx-auto">
+      "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu istri-istri dari jenismu sendiri..."
+    </div>
+
+    <button onclick="document.getElementById('couple').scrollIntoView({behavior:'smooth'})" class="bg-gold hover:bg-champagne text-white px-8 py-3 rounded-full text-sm tracking-widest transition-all hover:scale-105">
+      OPEN INVITATION
+    </button>
+  </div>
+
+  <div class="absolute bottom-6 animate-bounce">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- =========================== COUPLE =========================== -->
+<section id="couple" class="py-24 px-6 bg-ivory">
+  <div class="max-w-5xl mx-auto text-center">
+    <div data-aos="fade-up">
+      <div class="font-script text-4xl text-gold mb-2">Assalamu'alaikum Wr. Wb.</div>
+      <div class="ornament text-sm text-gray-500 tracking-widest mb-12">MEMPELAI</div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 mt-12">
+      <!-- Groom -->
+      <div data-aos="fade-right" data-aos-delay="100" class="bg-white rounded-lg shadow-lg p-8 hover:shadow-2xl transition-shadow">
+        <div class="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-gold shadow-xl mb-6">
+          <img id="groom-photo" src="" alt="Groom" class="w-full h-full object-cover" />
+        </div>
+        <div class="font-script text-2xl text-gold mb-2">The Groom</div>
+        <h3 id="groom-name" class="font-serif-display text-2xl font-semibold text-gray-800 mb-2"></h3>
+        <div id="groom-parents" class="text-sm text-gray-600 mb-4"></div>
+        <p id="groom-desc" class="text-xs text-gray-500 italic leading-relaxed"></p>
+        <a id="groom-ig" href="#" target="_blank" class="inline-flex items-center gap-1 text-gold hover:text-champagne mt-4 text-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          <span></span>
+        </a>
+      </div>
+
+      <!-- Bride -->
+      <div data-aos="fade-left" data-aos-delay="200" class="bg-white rounded-lg shadow-lg p-8 hover:shadow-2xl transition-shadow">
+        <div class="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-gold shadow-xl mb-6">
+          <img id="bride-photo" src="" alt="Bride" class="w-full h-full object-cover" />
+        </div>
+        <div class="font-script text-2xl text-gold mb-2">The Bride</div>
+        <h3 id="bride-name" class="font-serif-display text-2xl font-semibold text-gray-800 mb-2"></h3>
+        <div id="bride-parents" class="text-sm text-gray-600 mb-4"></div>
+        <p id="bride-desc" class="text-xs text-gray-500 italic leading-relaxed"></p>
+        <a id="bride-ig" href="#" target="_blank" class="inline-flex items-center gap-1 text-gold hover:text-champagne mt-4 text-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          <span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== OUR STORY =========================== -->
+<section class="py-24 px-6 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="font-script text-4xl text-gold mb-2">Our Story</div>
+      <div class="ornament text-sm text-gray-500 tracking-widest">PERJALANAN KAMI</div>
+    </div>
+
+    <div id="story-timeline" class="relative">
+      <!-- Vertical line -->
+      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gold/30"></div>
+
+      <!-- Stories injected here -->
+    </div>
+  </div>
+</section>
+
+<!-- =========================== COUNTDOWN =========================== -->
+<section class="py-24 px-6 bg-gradient-to-br from-gold/10 to-champagne/10">
+  <div class="max-w-4xl mx-auto text-center" data-aos="zoom-in">
+    <div class="font-script text-4xl text-gold mb-2">Counting Down</div>
+    <div class="ornament text-sm text-gray-500 tracking-widest mb-12">MENUJU HARI BAHAGIA</div>
+
+    <div class="grid grid-cols-4 gap-3 md:gap-6 max-w-2xl mx-auto">
+      <div class="bg-white rounded-lg shadow-lg p-4 md:p-6">
+        <div id="cd-days" class="font-serif-display text-3xl md:text-5xl font-bold text-gold">--</div>
+        <div class="text-xs md:text-sm text-gray-500 tracking-widest mt-2">HARI</div>
+      </div>
+      <div class="bg-white rounded-lg shadow-lg p-4 md:p-6">
+        <div id="cd-hours" class="font-serif-display text-3xl md:text-5xl font-bold text-gold">--</div>
+        <div class="text-xs md:text-sm text-gray-500 tracking-widest mt-2">JAM</div>
+      </div>
+      <div class="bg-white rounded-lg shadow-lg p-4 md:p-6">
+        <div id="cd-mins" class="font-serif-display text-3xl md:text-5xl font-bold text-gold">--</div>
+        <div class="text-xs md:text-sm text-gray-500 tracking-widest mt-2">MENIT</div>
+      </div>
+      <div class="bg-white rounded-lg shadow-lg p-4 md:p-6">
+        <div id="cd-secs" class="font-serif-display text-3xl md:text-5xl font-bold text-gold">--</div>
+        <div class="text-xs md:text-sm text-gray-500 tracking-widest mt-2">DETIK</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== EVENT =========================== -->
+<section class="py-24 px-6 bg-ivory">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="font-script text-4xl text-gold mb-2">Save the Date</div>
+      <div class="ornament text-sm text-gray-500 tracking-widest">ACARA</div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Akad -->
+      <div data-aos="flip-left" data-aos-delay="100" class="bg-white rounded-lg shadow-xl p-8 border-t-4 border-gold">
+        <div class="text-center mb-6">
+          <div class="inline-block bg-gold text-white px-4 py-1 rounded-full text-xs tracking-widest">AKAD NIKAH</div>
+        </div>
+        <div class="text-center mb-6">
+          <div class="font-serif-display text-2xl text-gray-800 mb-2" id="akad-date"></div>
+          <div class="text-gold font-semibold" id="akad-time"></div>
+        </div>
+        <div class="text-center text-sm text-gray-600 mb-6">
+          <div class="font-semibold text-gray-800" id="akad-location"></div>
+          <div class="italic" id="akad-address"></div>
+        </div>
+        <iframe id="akad-maps" class="w-full h-48 rounded-lg" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Resepsi -->
+      <div data-aos="flip-right" data-aos-delay="200" class="bg-white rounded-lg shadow-xl p-8 border-t-4 border-sage">
+        <div class="text-center mb-6">
+          <div class="inline-block bg-sage text-white px-4 py-1 rounded-full text-xs tracking-widest">RESEPSI</div>
+        </div>
+        <div class="text-center mb-6">
+          <div class="font-serif-display text-2xl text-gray-800 mb-2" id="resepsi-date"></div>
+          <div class="text-sage font-semibold" id="resepsi-time"></div>
+        </div>
+        <div class="text-center text-sm text-gray-600 mb-6">
+          <div class="font-semibold text-gray-800" id="resepsi-location"></div>
+          <div class="italic" id="resepsi-address"></div>
+        </div>
+        <iframe id="resepsi-maps" class="w-full h-48 rounded-lg" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <!-- Dresscode -->
+    <div class="mt-12 text-center" data-aos="fade-up">
+      <div class="inline-block bg-white rounded-full shadow-md px-6 py-3 text-sm text-gray-700">
+        <span class="text-gold font-semibold">DRESSCODE:</span> <span id="dresscode"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== GALLERY =========================== -->
+<section class="py-24 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="font-script text-4xl text-gold mb-2">Gallery</div>
+      <div class="ornament text-sm text-gray-500 tracking-widest">MOMEN BAHAGIA</div>
+    </div>
+    <div id="gallery" class="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- =========================== RSVP =========================== -->
+<section class="py-24 px-6 bg-gradient-to-br from-ivory to-champagne/20">
+  <div class="max-w-xl mx-auto">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <div class="font-script text-4xl text-gold mb-2">RSVP</div>
+      <div class="ornament text-sm text-gray-500 tracking-widest mb-4">KONFIRMASI KEHADIRAN</div>
+      <p class="text-sm text-gray-600">Mohon konfirmasi kehadiran Anda melalui form di bawah ini.</p>
+    </div>
+
+    <form id="rsvp-form" onsubmit="submitRSVP(event)" class="bg-white rounded-lg shadow-xl p-8" data-aos="fade-up" data-aos-delay="100">
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+        <input type="text" id="rsvp-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold" placeholder="Nama Anda" />
+      </div>
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi</label>
+        <select id="rsvp-attend" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold">
+          <option value="">Pilih...</option>
+          <option value="Hadir">Saya akan hadir</option>
+          <option value="Tidak">Maaf, tidak bisa hadir</option>
+        </select>
+      </div>
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Jumlah Tamu</label>
+        <input type="number" id="rsvp-count" min="1" max="5" value="1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold" />
+      </div>
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Ucapan & Doa</label>
+        <textarea id="rsvp-message" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold" placeholder="Selamat atas pernikahan..."></textarea>
+      </div>
+      <button type="submit" class="w-full bg-gold hover:bg-champagne text-white py-3 rounded-lg font-medium tracking-widest transition-colors">
+        KIRIM RSVP
+      </button>
+      <p id="rsvp-status" class="text-center text-sm mt-3 text-green-600 hidden"></p>
+    </form>
+  </div>
+</section>
+
+<!-- =========================== AMPLOP =========================== -->
+<section class="py-24 px-6 bg-white">
+  <div class="max-w-2xl mx-auto text-center">
+    <div data-aos="fade-up">
+      <div class="font-script text-4xl text-gold mb-2">Amplop Digital</div>
+      <div class="ornament text-sm text-gray-500 tracking-widest mb-6">TANDA KASIH</div>
+      <p class="text-sm text-gray-600 mb-10">
+        Doa restu Anda sudah lebih dari cukup. Namun jika berkenan memberikan tanda kasih, dapat melalui:
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div data-aos="fade-right" class="bg-ivory rounded-lg p-6">
+        <div class="text-xs text-gray-500 mb-2">TRANSFER BANK</div>
+        <div class="font-serif-display text-xl text-gold mb-3" id="gift-bank"></div>
+        <div class="bg-white rounded-lg p-4 mb-3">
+          <div class="text-2xl font-bold text-gray-800 tracking-wider" id="gift-number"></div>
+        </div>
+        <div class="text-sm text-gray-700" id="gift-name"></div>
+        <button onclick="copyRekening()" class="mt-4 text-sm text-gold hover:text-champagne flex items-center justify-center gap-1 mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          Salin nomor rekening
+        </button>
+      </div>
+
+      <div data-aos="fade-left">
+        <div class="text-xs text-gray-500 mb-2">QRIS / E-WALLET</div>
+        <img id="qris-img" src="" alt="QRIS" class="w-48 h-48 mx-auto rounded-lg shadow-md" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== LIVE STREAMING =========================== -->
+<section class="py-24 px-6 bg-ivory">
+  <div class="max-w-4xl mx-auto text-center">
+    <div data-aos="fade-up">
+      <div class="font-script text-4xl text-gold mb-2">Live Streaming</div>
+      <div class="ornament text-sm text-gray-500 tracking-widest mb-6">SIARAN LANGSUNG</div>
+      <p class="text-sm text-gray-600 mb-8 max-w-xl mx-auto">
+        Bagi Bapak/Ibu/Saudara yang berhalangan hadir, silakan menyaksikan acara pernikahan kami secara langsung melalui link di bawah ini:
+      </p>
+      <div class="aspect-video bg-gray-200 rounded-lg shadow-xl overflow-hidden">
+        <iframe id="livestream" class="w-full h-full" src="" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== QUOTES =========================== -->
+<section class="py-24 px-6 bg-gradient-to-br from-gold/5 to-champagne/15">
+  <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1" class="mx-auto mb-6"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c.25 0 .25.25.25.5v1.5c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+    <p id="quote-text" class="font-serif-display italic text-lg md:text-xl text-gray-700 leading-relaxed mb-4"></p>
+    <div id="quote-source" class="text-sm text-gold tracking-widest"></div>
+  </div>
+</section>
+
+<!-- =========================== FOOTER =========================== -->
+<footer class="py-12 px-6 bg-gray-900 text-gray-300 text-center">
+  <div class="font-script text-4xl text-champagne mb-4">Thank You</div>
+  <p class="text-sm mb-2">Merupakan suatu kehormatan dan kebahagiaan bagi kami</p>
+  <p class="text-sm mb-6">atas doa restu yang diberikan.</p>
+  <div class="text-xs text-gray-500">
+    © 2027 Ilhan & Annisa Wedding · Made with ❤️
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+</script>
+</body>
+</html>
